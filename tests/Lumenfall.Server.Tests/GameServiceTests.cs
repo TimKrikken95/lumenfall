@@ -169,6 +169,68 @@ public class GameServiceTests
         Assert.Equal(9_000 + 1_100, settled.Snapshot.BalanceCents);
     }
 
+    [Fact]
+    public void A_round_uses_the_committed_seed_and_reveals_it_only_after_it_ends()
+    {
+        var service = new GameService(GameRules.Default, new ProvablyFairOutcomes(), new InMemoryPlayerStore(_options), _options, _time);
+        var committed = service.GetSnapshot(_player).Fairness;
+
+        var started = service.StartRound(_player, new StartRoundRequest(Guid.NewGuid(), 100)).Snapshot;
+        var round = started.Round!;
+        Assert.Equal(committed.NextServerSeedHash, round.Seeds!.ServerSeedHash);
+        Assert.Equal(committed.ClientSeed, round.Seeds.ClientSeed);
+        Assert.Null(round.Seeds.ServerSeed);
+        Assert.NotEqual(committed.NextServerSeedHash, started.Fairness.NextServerSeedHash);
+
+        var snapshot = started;
+        while (snapshot.Round!.Status == RoundStatus.Active)
+        {
+            Assert.Null(snapshot.Round.Seeds!.ServerSeed);
+            snapshot = service.ChoosePath(_player, new ChoosePathRequest(Guid.NewGuid(), round.RoundId, snapshot.Round.Checkpoint, PathId.Risky)).Snapshot;
+        }
+
+        var revealed = snapshot.Round.Seeds!;
+        Assert.Equal(revealed.ServerSeedHash, ProvablyFair.HashServerSeed(revealed.ServerSeed!));
+
+        // Replaying the published algorithm on the revealed seeds reproduces every passage.
+        var seeds = new RoundSeeds(revealed.ServerSeed!, revealed.ClientSeed);
+        var replay = Round.Start(Guid.NewGuid(), 100, GameRules.Default);
+        foreach (var step in snapshot.Round.Steps)
+        {
+            Assert.Equal(step.Success, replay.ChoosePath(step.Path, step.FromCheckpoint, new ProvablyFairOutcomeSource(seeds)).Success);
+        }
+    }
+
+    [Fact]
+    public void A_new_client_seed_applies_to_the_next_round_only()
+    {
+        var round = Start(100);
+
+        var response = _service.SetClientSeed(_player, new SetClientSeedRequest(Guid.NewGuid(), "my-own-seed"));
+
+        Assert.True(response.Accepted);
+        Assert.Equal("my-own-seed", response.Snapshot.Fairness.ClientSeed);
+        Assert.NotEqual("my-own-seed", response.Snapshot.Round!.Seeds!.ClientSeed);
+
+        _outcomes.NextResult = false;
+        _service.ChoosePath(_player, new ChoosePathRequest(Guid.NewGuid(), round.RoundId, 0, PathId.Safe));
+        Assert.Equal("my-own-seed", Start(100).Seeds!.ClientSeed);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("no spaces")]
+    [InlineData("this-client-seed-is-much-too-long-to-be-accepted-by-the-server-12345")]
+    public void Invalid_client_seeds_are_rejected(string clientSeed)
+    {
+        var before = _service.GetSnapshot(_player).Fairness.ClientSeed;
+
+        var response = _service.SetClientSeed(_player, new SetClientSeedRequest(Guid.NewGuid(), clientSeed));
+
+        Assert.Equal(GameErrorCode.InvalidClientSeed, response.Error!.Code);
+        Assert.Equal(before, response.Snapshot.Fairness.ClientSeed);
+    }
+
     private RoundDto Start(long betCents) =>
         _service.StartRound(_player, new StartRoundRequest(Guid.NewGuid(), betCents)).Snapshot.Round!;
 }

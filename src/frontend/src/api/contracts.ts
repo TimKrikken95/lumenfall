@@ -20,6 +20,7 @@ export type GameErrorCode =
   | 'checkpointMismatch'
   | 'cashOutNotAvailable'
   | 'unknownPath'
+  | 'invalidClientSeed'
 
 export interface PathOption {
   path: PathId
@@ -49,6 +50,26 @@ export interface RoundView {
   payoutCents: number
   pathOptions: PathOption[]
   steps: PassageResult[]
+  /** Null only for rounds played before provably fair outcomes existed. */
+  seeds: RoundSeeds | null
+}
+
+export interface RoundSeeds {
+  serverSeedHash: string
+  clientSeed: string
+  /** Revealed once the round has ended. */
+  serverSeed: string | null
+}
+
+/** Commitment for the next round: the server seed is fixed, only its hash is published. */
+export interface Fairness {
+  clientSeed: string
+  nextServerSeedHash: string
+}
+
+export interface PathRule {
+  path: PathId
+  multiplierFactorBps: number
 }
 
 export interface RoundHistoryEntry {
@@ -68,12 +89,14 @@ export interface GameLimits {
   maxCheckpoints: number
   maxMultiplierHundredths: number
   targetRtpBps: number
+  paths: PathRule[]
 }
 
 export interface GameSnapshot {
   balanceCents: number
   round: RoundView | null
   history: RoundHistoryEntry[]
+  fairness: Fairness
   limits: GameLimits
 }
 
@@ -99,6 +122,11 @@ export interface ChoosePathRequest {
   roundId: string
   checkpoint: number
   path: PathId
+}
+
+export interface SetClientSeedRequest {
+  actionId: string
+  clientSeed: string
 }
 
 export interface CashOutRequest {

@@ -5,7 +5,7 @@ import { formatCredits, formatMultiplier } from '../game/format'
 import { useReducedMotion } from './useReducedMotion'
 import { useTweenedNumber } from './useTweenedNumber'
 
-export function Hud({ view }: { view: GameView }) {
+export function Hud({ view, onFairness }: { view: GameView; onFairness: () => void }) {
   const crossingOut = view.crossing !== null
   const animate = !useReducedMotion()
   const multiplier = useTweenedNumber(view.multiplierHundredths, 650, animate)
@@ -48,6 +48,12 @@ export function Hud({ view }: { view: GameView }) {
       </div>
 
       <div className="hud-status">
+        <button type="button" className="mute-button" data-testid="fairness-open" aria-label="Provably fair" title="Provably fair" onClick={onFairness}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
         <MuteButton />
         {view.round && <span className="round-number">Round #{view.round.roundNumber}</span>}
         <span className={`connection connection--${view.connection}`} title={view.connection}>

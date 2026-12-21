@@ -15,7 +15,7 @@ var useSqlite = !string.Equals(builder.Configuration["Persistence:Provider"], "I
 
 builder.Services.AddSingleton(GameRules.Default);
 builder.Services.AddSingleton(gameOptions);
-builder.Services.AddSingleton<IOutcomeSource, CryptoOutcomeSource>();
+builder.Services.AddSingleton<IRoundOutcomeProvider, ProvablyFairOutcomes>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<GameService>();
 builder.Services.AddHostedService<AbandonedRoundSweeper>();

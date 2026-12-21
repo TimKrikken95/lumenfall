@@ -9,14 +9,17 @@ internal sealed class ScriptedOutcomeSource(params bool[] results) : IOutcomeSou
 
     public List<Probability> Requested { get; } = [];
 
-    public bool Succeeds(Probability probability)
+    public List<int> Checkpoints { get; } = [];
+
+    public bool Succeeds(int checkpoint, Probability probability)
     {
         Requested.Add(probability);
+        Checkpoints.Add(checkpoint);
         return _results.Dequeue();
     }
 }
 
 internal sealed class AlwaysSucceeds : IOutcomeSource
 {
-    public bool Succeeds(Probability probability) => true;
+    public bool Succeeds(int checkpoint, Probability probability) => true;
 }

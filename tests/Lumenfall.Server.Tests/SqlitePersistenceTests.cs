@@ -16,6 +16,23 @@ public sealed class SqlitePersistenceTests : IDisposable
     public void Dispose() => _database.Dispose();
 
     [Fact]
+    public void Seeds_survive_a_restart()
+    {
+        var before = _database.StartServer(_options, _outcomes, _time);
+        before.SetClientSeed(_player, new SetClientSeedRequest(Guid.NewGuid(), "persisted-seed"));
+        var started = before.StartRound(_player, new StartRoundRequest(Guid.NewGuid(), 1_000)).Snapshot;
+
+        var after = _database.StartServer(_options, _outcomes, _time);
+        var restored = after.GetSnapshot(_player);
+        after.ChoosePath(_player, new ChoosePathRequest(Guid.NewGuid(), started.Round!.RoundId, 0, PathId.Safe));
+
+        Assert.Equal(started.Fairness, restored.Fairness);
+        Assert.Equal(started.Round.Seeds, restored.Round!.Seeds);
+        Assert.Equal(started.Round.Seeds!.ServerSeedHash, _outcomes.SeedsUsed.Last().ServerSeedHash);
+        Assert.Equal("persisted-seed", _outcomes.SeedsUsed.Last().ClientSeed);
+    }
+
+    [Fact]
     public void An_active_round_survives_a_restart_and_can_be_finished()
     {
         var before = _database.StartServer(_options, _outcomes, _time);

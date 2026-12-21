@@ -100,7 +100,7 @@ public sealed class GameHubTests : IClassFixture<GameHubTests.Factory>
         {
             builder.UseSetting("ConnectionStrings:Lumenfall", _database.ConnectionString);
             builder.ConfigureServices(services =>
-                services.Replace(ServiceDescriptor.Singleton<IOutcomeSource>(new ControlledOutcomeSource())));
+                services.Replace(ServiceDescriptor.Singleton<IRoundOutcomeProvider>(new ControlledOutcomeSource())));
         }
 
         protected override void Dispose(bool disposing)

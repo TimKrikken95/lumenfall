@@ -4,13 +4,16 @@ using Lumenfall.Server.Contracts;
 
 namespace Lumenfall.Server.Game;
 
-public sealed class RoundRecord(Round round, long number, DateTimeOffset startedAt)
+public sealed class RoundRecord(Round round, long number, DateTimeOffset startedAt, RoundSeeds? seeds)
 {
     public Round Round { get; } = round;
 
     public long Number { get; } = number;
 
     public DateTimeOffset StartedAt { get; } = startedAt;
+
+    /// <summary>Committed seeds of the round; null only for rounds stored before provably fair existed.</summary>
+    public RoundSeeds? Seeds { get; } = seeds;
 
     public DateTimeOffset LastActionAt { get; set; } = startedAt;
 
@@ -44,6 +47,12 @@ public sealed class PlayerState(Guid playerId, long startingBalanceCents)
     public bool IsEvicted { get; set; }
 
     public long BalanceCents { get; set; } = startingBalanceCents;
+
+    /// <summary>Player-chosen input to every future round; changing it only affects rounds not yet started.</summary>
+    public string ClientSeed { get; set; } = ProvablyFair.NewClientSeed();
+
+    /// <summary>Secret seed for the next round. Only its hash is ever sent before that round has ended.</summary>
+    public string NextServerSeed { get; set; } = ProvablyFair.NewServerSeed();
 
     public RoundRecord? ActiveRound { get; set; }
 

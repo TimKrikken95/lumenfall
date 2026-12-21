@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'r
 import type { PathId } from './api/contracts'
 import { getOrCreatePlayerId, SignalRGameClient } from './api/gameClient'
 import { ControlBar } from './components/ControlBar'
+import { FairnessPanel } from './components/FairnessPanel'
 import { Hud } from './components/Hud'
 import { PathChoices } from './components/PathChoices'
 import { ResultBanner } from './components/ResultBanner'
@@ -20,6 +21,7 @@ export default function App() {
   const [controller] = useState(createController)
   const [sound] = useState(() => new SoundEngine(window.localStorage))
   const view = useSyncExternalStore(controller.subscribe, controller.getView)
+  const [fairnessOpen, setFairnessOpen] = useState(false)
   useGameSounds(view, sound)
 
   useEffect(() => {
@@ -39,7 +41,8 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.repeat || event.target instanceof HTMLButtonElement) return
+      const target = event.target instanceof Element ? event.target : null
+      if (event.repeat || target?.closest('button, input, textarea, select, dialog')) return
       if (event.key === 'm' || event.key === 'M') {
         sound.toggleMuted()
         return
@@ -68,7 +71,7 @@ export default function App() {
     <SoundContext value={sound}>
       <main className="app" style={theme}>
         <div className="stars" aria-hidden="true" />
-        <Hud view={view} />
+        <Hud view={view} onFairness={() => setFairnessOpen(true)} />
         <section className="stage">
           <Scene view={view} timing={controller.timing} onChoose={choose} />
           <ResultBanner view={view} />
@@ -88,6 +91,7 @@ export default function App() {
             sound.playTick()
           }}
         />
+        <FairnessPanel view={view} open={fairnessOpen} onClose={() => setFairnessOpen(false)} onSetClientSeed={(seed) => controller.setClientSeed(seed)} />
         {view.notice && (
           <button type="button" className="notice" role="alert" onClick={() => controller.dismissNotice()}>
             {view.notice}

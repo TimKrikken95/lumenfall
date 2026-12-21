@@ -8,6 +8,8 @@ public sealed record ChoosePathRequest(Guid ActionId, Guid RoundId, int Checkpoi
 
 public sealed record CashOutRequest(Guid ActionId, Guid RoundId, int Checkpoint);
 
+public sealed record SetClientSeedRequest(Guid ActionId, string ClientSeed);
+
 public sealed record GameErrorDto(GameErrorCode Code, string Message);
 
 /// <summary>Result of the most recent passage, so the client can animate exactly what the server decided.</summary>
@@ -30,7 +32,17 @@ public sealed record RoundDto(
     bool CanCashOut,
     long PayoutCents,
     IReadOnlyList<PathOptionDto> PathOptions,
-    IReadOnlyList<PassageResultDto> Steps);
+    IReadOnlyList<PassageResultDto> Steps,
+    RoundSeedsDto? Seeds);
+
+/// <summary>Seeds of a round. <see cref="ServerSeed"/> stays null until the round has ended.</summary>
+public sealed record RoundSeedsDto(string ServerSeedHash, string ClientSeed, string? ServerSeed);
+
+/// <summary>Commitment for the player's next round: its server seed is fixed and only the hash is published.</summary>
+public sealed record FairnessDto(string ClientSeed, string NextServerSeedHash);
+
+/// <summary>Public path rule, so a client can recompute every success probability itself.</summary>
+public sealed record PathRuleDto(PathId Path, int MultiplierFactorBps);
 
 public sealed record RoundHistoryDto(
     long RoundNumber,
@@ -47,10 +59,12 @@ public sealed record GameLimitsDto(
     long BetIncrementCents,
     int MaxCheckpoints,
     int MaxMultiplierHundredths,
-    int TargetRtpBps);
+    int TargetRtpBps,
+    IReadOnlyList<PathRuleDto> Paths);
 
 public sealed record GameSnapshotDto(
     long BalanceCents,
     RoundDto? Round,
     IReadOnlyList<RoundHistoryDto> History,
+    FairnessDto Fairness,
     GameLimitsDto Limits);

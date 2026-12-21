@@ -79,6 +79,13 @@ export class GameController {
     await this.run(() => this.client.cashOut({ actionId: this.newActionId(), roundId: round.roundId, checkpoint: round.checkpoint }))
   }
 
+  /** Changes the client seed for future rounds. Resolves to whether the server accepted it. */
+  async setClientSeed(clientSeed: string): Promise<boolean> {
+    if (this.state.busy || this.state.crossing || this.state.connection !== 'connected') return false
+    const response = await this.run(() => this.client.setClientSeed({ actionId: this.newActionId(), clientSeed }))
+    return response?.accepted ?? false
+  }
+
   changeBet(direction: 1 | -1): void {
     if (!this.view.limits || this.view.isActive) return
     this.dispatch({ type: 'betChanged', betCents: nextBet(this.state.betCents, direction, this.view.limits) })

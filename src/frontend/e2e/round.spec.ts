@@ -63,3 +63,36 @@ test('the sound toggle mutes with a click or the M key and remembers the choice'
   await page.locator('body').press('m')
   await expect(mute).toHaveAttribute('aria-pressed', 'false')
 })
+
+test('a finished round can be verified with the revealed server seed', async ({ page }) => {
+  await newPlayer(page)
+  await page.getByTestId('fairness-open').click()
+  const panel = page.getByTestId('fairness-panel')
+  await expect(panel).toBeVisible()
+  const committedHash = await page.getByTestId('next-server-seed-hash').textContent()
+
+  // Typing "m" or "1" in the seed field must not mute the game or choose a path.
+  const seedInput = page.getByTestId('client-seed')
+  await seedInput.fill('')
+  await seedInput.pressSequentially('my-seed_1')
+  await page.getByTestId('client-seed-save').click()
+  await expect(page.getByTestId('client-seed-save')).toBeDisabled()
+  await expect(page.getByTestId('mute')).toHaveAttribute('aria-pressed', 'false')
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+
+  await page.getByTestId('play').click()
+  await page.getByTestId('path-risky').click()
+  const cashOut = page.getByTestId('cash-out')
+  const result = page.getByTestId('result')
+  await expect(cashOut.and(page.locator(':enabled')).or(result)).toBeVisible()
+  if (!(await result.isVisible())) await cashOut.click()
+  await expect(result).toBeVisible()
+
+  await page.getByTestId('fairness-open').click()
+  await expect(page.getByTestId('fairness-verdict')).toHaveText('Verified')
+  await expect(page.getByTestId('round-server-seed-hash')).toHaveText(committedHash!)
+  await expect(panel).toContainText('my-seed_1')
+  await expect(page.getByTestId('round-server-seed')).toHaveText(/^[0-9a-f]{64}$/)
+  await expect(page.getByTestId('next-server-seed-hash')).not.toHaveText(committedHash!)
+})

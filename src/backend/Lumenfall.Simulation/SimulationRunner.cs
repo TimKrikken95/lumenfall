@@ -21,7 +21,19 @@ public sealed record SimulationReport(
     IReadOnlyDictionary<string, long> OutcomeDistribution,
     IReadOnlyList<ConvergencePoint> Convergence);
 
-public sealed record SimulationOptions(long Rounds, int Seed, bool UseCryptoRng = false, int Workers = 0);
+public enum OutcomeMode
+{
+    /// <summary>Fast, reproducible System.Random draws.</summary>
+    Seeded,
+
+    /// <summary>Independent draws from the OS cryptographic RNG.</summary>
+    Crypto,
+
+    /// <summary>The production algorithm: every round draws from its own seeds via HMAC-SHA256 (docs/fairness.md).</summary>
+    ProvablyFair,
+}
+
+public sealed record SimulationOptions(long Rounds, int Seed, OutcomeMode Mode = OutcomeMode.Seeded, int Workers = 0);
 
 public static class SimulationRunner
 {
@@ -47,7 +59,12 @@ public static class SimulationRunner
             var rounds = Math.Min(batchSize, options.Rounds - (batch * batchSize));
             // Deterministic derivation (HashCode.Combine is randomised per process).
             var seed = unchecked((options.Seed * 1_000_003) + batch);
-            IOutcomeSource outcomes = options.UseCryptoRng ? new CryptoOutcomeSource() : new SeededOutcomeSource(seed);
+            IOutcomeSource outcomes = options.Mode switch
+            {
+                OutcomeMode.Crypto => new CryptoOutcomeSource(),
+                OutcomeMode.ProvablyFair => new SimulatedFairRounds(seed),
+                _ => new SeededOutcomeSource(seed),
+            };
             var decisions = new Random(unchecked((seed * 31) + 0x5EED));
             results[batch] = RunBatch(rules, strategy, outcomes, decisions, rounds);
         });
@@ -167,5 +184,28 @@ public static class SimulationRunner
                 _outcomes.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToDictionary(),
                 convergence);
         }
+    }
+}
+
+/// <summary>
+/// Runs the production provably fair algorithm with a fresh server seed per round. Seeds come from a seeded
+/// generator so runs are reproducible; the draws themselves go through <see cref="ProvablyFair.Draw"/>.
+/// </summary>
+internal sealed class SimulatedFairRounds(int seed) : IOutcomeSource
+{
+    private readonly Random _seeds = new(seed);
+    private readonly byte[] _buffer = new byte[32];
+    private ProvablyFairOutcomeSource? _round;
+
+    public bool Succeeds(int checkpoint, Probability probability)
+    {
+        // Every round starts its draws at checkpoint 0, so that is where the next round's seeds begin.
+        if (checkpoint == 0 || _round is null)
+        {
+            _seeds.NextBytes(_buffer);
+            _round = new ProvablyFairOutcomeSource(new RoundSeeds(Convert.ToHexStringLower(_buffer), "simulation"));
+        }
+
+        return _round.Succeeds(checkpoint, probability);
     }
 }

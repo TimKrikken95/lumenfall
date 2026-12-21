@@ -65,8 +65,25 @@ Full output: [simulation/rtp-report.txt](simulation/rtp-report.txt) and [simulat
 
 All observations fall within their 95% confidence interval around the theoretical 97%. The wide interval for "Risky to the end" reflects the very high volatility: a win rate of 0.1% at 1000x. It converges only with considerably more rounds.
 
+## Provably fair draws (1,000,000 rounds per strategy, fresh random seeds)
+
+The same strategies, but every passage is drawn with the production algorithm from [fairness.md](fairness.md) (HMAC-SHA256 + rejection sampling, a new random server and client seed per round): `--fair`. Full output: [simulation/rtp-report-fair.txt](simulation/rtp-report-fair.txt).
+
+| Strategy | Observed RTP | 95% CI | z |
+|---|---|---|---|
+| Safe until 1.01x | 96.96% | [96.89, 97.02] | −1.27 |
+| Safe until 1.50x | 96.96% | [96.81, 97.11] | −0.53 |
+| Balanced until 2.00x | 96.86% | [96.63, 97.10] | −1.15 |
+| Risky until 5.00x | 97.23% | [96.72, 97.74] | +0.88 |
+| Risky until 50.00x | 97.90% | [96.36, 99.44] | +1.15 |
+| Safe to the end | 96.86% | [96.62, 97.11] | −1.10 |
+| Risky to the end (1000x) | 96.80% | [90.70, 102.90] | −0.06 |
+| Random paths, 25% cash-out | 97.01% | [96.45, 97.57] | +0.03 |
+
+All observations again fall within their 95% confidence interval around 97%, so the provably fair draw does not change the RTP.
+
 ## Assumptions
 
-- The RNG is uniform. `RandomNumberGenerator.GetInt32` is unbiased.
+- The RNG is uniform. `RandomNumberGenerator.GetInt32` is unbiased; HMAC-SHA256 output is treated as uniform, and rejection sampling removes the modulo bias.
 - Bets are whole credits, so there is no payout rounding.
 - Abandoned rounds (no action for `Game:AbandonedRoundTimeout`) do not change the RTP. After at least one passage they are auto-cashed-out at the current multiplier, which is exactly the value of the strategy "stop here". Before the first passage no outcome has been drawn, so the round is voided and the bet refunded; a voided round is not a wager and is excluded from RTP statistics.

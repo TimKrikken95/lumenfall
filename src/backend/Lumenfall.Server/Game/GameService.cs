@@ -25,7 +25,7 @@ public sealed record SettledRound(Guid PlayerId, GameSnapshotDto Snapshot);
 /// </summary>
 public sealed class GameService(
     GameRules rules,
-    IOutcomeSource outcomes,
+    IRoundOutcomeProvider outcomes,
     IPlayerStore store,
     GameServiceOptions options,
     TimeProvider time)
@@ -49,8 +49,11 @@ public sealed class GameService(
             }
 
             var round = Round.Start(Guid.NewGuid(), request.BetCents, rules);
+            // The round uses the seed whose hash the player has already seen; a new one is committed for the next round.
+            var seeds = new RoundSeeds(player.NextServerSeed, player.ClientSeed);
+            player.NextServerSeed = ProvablyFair.NewServerSeed();
             player.BalanceCents -= request.BetCents;
-            player.ActiveRound = new RoundRecord(round, Interlocked.Increment(ref _roundCounter), time.GetUtcNow());
+            player.ActiveRound = new RoundRecord(round, Interlocked.Increment(ref _roundCounter), time.GetUtcNow(), seeds);
             return null;
         });
 
@@ -63,7 +66,8 @@ public sealed class GameService(
                 throw new GameRuleException(GameErrorCode.UnknownPath, $"Unknown path '{request.Path}'.");
             }
 
-            var step = record.Round.ChoosePath(request.Path, request.Checkpoint, outcomes);
+            var seeds = record.Seeds ?? throw new InvalidOperationException($"Active round {record.Round.Id} has no seeds.");
+            var step = record.Round.ChoosePath(request.Path, request.Checkpoint, outcomes.ForRound(seeds));
             record.LastActionAt = time.GetUtcNow();
             SettleIfEnded(player, record);
             return ToDto(step);
@@ -76,6 +80,21 @@ public sealed class GameService(
             record.Round.CashOut(request.Checkpoint);
             record.LastActionAt = time.GetUtcNow();
             SettleIfEnded(player, record);
+            return null;
+        });
+
+    /// <summary>Replaces the client seed for future rounds. A round in progress keeps the seeds it started with.</summary>
+    public ActionResponseDto SetClientSeed(Guid playerId, SetClientSeedRequest request) =>
+        Execute(playerId, request.ActionId, player =>
+        {
+            if (!ProvablyFair.IsValidClientSeed(request.ClientSeed))
+            {
+                throw new GameRuleException(
+                    GameErrorCode.InvalidClientSeed,
+                    $"Client seed must be 1 to {ProvablyFair.MaxClientSeedLength} characters: letters, digits, '-' or '_'.");
+            }
+
+            player.ClientSeed = request.ClientSeed;
             return null;
         });
 
@@ -234,13 +253,15 @@ public sealed class GameService(
                     entry.EndReason,
                     entry.EndedAt))
                 .ToList(),
+            new FairnessDto(player.ClientSeed, ProvablyFair.HashServerSeed(player.NextServerSeed)),
             new GameLimitsDto(
                 rules.MinBetCents,
                 rules.MaxBetCents,
                 rules.BetIncrementCents,
                 rules.MaxCheckpoints,
                 rules.MaxMultiplierHundredths,
-                rules.TargetRtpBps));
+                rules.TargetRtpBps,
+                rules.Paths.Select(path => new PathRuleDto(path.Id, path.MultiplierFactorBps)).ToList()));
     }
 
     private static RoundDto ToDto(RoundRecord record)
@@ -265,7 +286,10 @@ public sealed class GameService(
                     option.MultiplierOnSuccessHundredths,
                     option.SuccessProbability.ToDecimal()))
                 .ToList(),
-            round.Steps.Select(ToDto).ToList());
+            round.Steps.Select(ToDto).ToList(),
+            record.Seeds is { } seeds
+                ? new RoundSeedsDto(seeds.ServerSeedHash, seeds.ClientSeed, round.Status == RoundStatus.Active ? null : seeds.ServerSeed)
+                : null);
     }
 
     private static PassageResultDto ToDto(PathStep step) =>

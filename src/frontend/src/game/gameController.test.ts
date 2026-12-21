@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ActionResponse, CashOutRequest, ChoosePathRequest, GameSnapshot, StartRoundRequest } from '../api/contracts'
+import type { ActionResponse, CashOutRequest, ChoosePathRequest, GameSnapshot, SetClientSeedRequest, StartRoundRequest } from '../api/contracts'
 import type { GameClient, GameClientEvents } from '../api/gameClient'
 import { GameController } from './gameController'
 import { accepted, round, snapshot } from './testData'
@@ -10,6 +10,7 @@ class FakeClient implements GameClient {
   startRound = vi.fn<(request: StartRoundRequest) => Promise<ActionResponse>>()
   choosePath = vi.fn<(request: ChoosePathRequest) => Promise<ActionResponse>>()
   cashOut = vi.fn<(request: CashOutRequest) => Promise<ActionResponse>>()
+  setClientSeed = vi.fn<(request: SetClientSeedRequest) => Promise<ActionResponse>>()
   getSnapshot = vi.fn(async () => this.initial)
 
   async connect(events: GameClientEvents): Promise<void> {

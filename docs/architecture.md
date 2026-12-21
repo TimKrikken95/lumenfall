@@ -5,7 +5,7 @@
 | Layer | Project | Responsibility |
 |---|---|---|
 | Game mechanics and maths | `Lumenfall.Engine` | `GameRules`, `ProgressionMath`, `Round` state machine, `RtpAnalyzer`. No I/O, no presentation. |
-| Random outcome generation | `Lumenfall.Engine` (`IOutcomeSource`) | `CryptoOutcomeSource` (OS CSPRNG) in production. `SeededOutcomeSource` is for simulations only. |
+| Random outcome generation | `Lumenfall.Engine` (`ProvablyFair`, `IRoundOutcomeProvider`, `IOutcomeSource`) | `ProvablyFairOutcomes` in production: HMAC-SHA256 of the round's server and client seed (see [fairness.md](fairness.md)). `CryptoOutcomeSource` and `SeededOutcomeSource` are for simulations and tests. |
 | Round management and balance | `Lumenfall.Server/Game/GameService` | Per-player lock, bet deduction/payout credit, idempotency, and history. |
 | Persistence | `Lumenfall.Server/Persistence` | `SqlitePlayerStore` (EF Core + SQLite, write-through) behind `IPlayerStore`. `InMemoryPlayerStore` for tests or `Persistence:Provider=InMemory`. |
 | Abandoned rounds | `Lumenfall.Server/Game/AbandonedRoundSweeper` | Background service that settles idle rounds and pushes the new snapshot to the player. |
@@ -72,6 +72,7 @@ Enums are serialised as camelCase strings. Money is in integer cents. Multiplier
 | `StartRound` | `{ actionId, betCents }` | `ActionResponseDto` |
 | `ChoosePath` | `{ actionId, roundId, checkpoint, path }` | `ActionResponseDto` |
 | `CashOut` | `{ actionId, roundId, checkpoint }` | `ActionResponseDto` |
+| `SetClientSeed` | `{ actionId, clientSeed }` | `ActionResponseDto` (applies from the next round) |
 
 | Server → client event | Payload | Purpose |
 |---|---|---|
@@ -79,7 +80,7 @@ Enums are serialised as camelCase strings. Money is in integer cents. Multiplier
 
 `ActionResponseDto = { accepted, error?: { code, message }, passage?: { fromCheckpoint, path, success, multiplierHundredths }, snapshot }`
 
-The `snapshot` field contains the balance, the active (or last) round with `pathOptions` (multiplier and exact success probability per path), the last 20 rounds, and the game limits.
+The `snapshot` field contains the balance, the active (or last) round with `pathOptions` (multiplier and exact success probability per path), the last 20 rounds, the fairness commitment (`{ clientSeed, nextServerSeedHash }`), and the game limits including the path factors. Each round carries `seeds: { serverSeedHash, clientSeed, serverSeed }`; `serverSeed` is `null` until the round has ended.
 
 **Idempotency:** `actionId` is a client-generated GUID. A retry with the same id returns the original result and never deducts or pays twice. The last 100 actions per player are kept, in memory and in the database.
 
@@ -103,8 +104,9 @@ The `snapshot` field contains the balance, the active (or last) round with `path
 
 ## Security and fairness model
 
-- The server is authoritative. Outcomes are drawn only when a passage is resolved, using `RandomNumberGenerator.GetInt32(denominator) < numerator` with exact rational probabilities. This avoids floating-point bias.
-- No future outcomes exist before the player commits, so the client cannot read them.
+- The server is authoritative. Outcomes are provably fair: `draw < numerator` where `draw` is an exactly uniform integer in `[0, denominator)` derived from HMAC-SHA256 of the round's server seed and client seed, with rejection sampling. Probabilities are exact rationals, so there is no floating-point bias. Details: [fairness.md](fairness.md).
+- The server seed is committed (SHA-256) before the round and revealed only after it ends, so the client cannot read future outcomes, and the server cannot change them after the bet. The player's own client seed prevents the server from choosing a favourable seed.
+- The "Provably fair" panel (`FairnessPanel.tsx`, `game/fairness.ts`) independently re-verifies the last round in the browser.
 - The client sends only intent: bet, path, cash-out. Multipliers, payouts, and balance are always computed server-side.
 - Path probabilities are shown to the player as they are. No visual representation may suggest a different probability, and there are no deceptive near-misses.
 
@@ -114,4 +116,4 @@ The `snapshot` field contains the balance, the active (or last) round with `path
 - The store assumes a single server process owns the SQLite file (round numbers and the player cache are per process). Horizontal scaling needs a shared database and a distributed lock or optimistic concurrency.
 - Loaded players stay cached for the lifetime of the process; there is no eviction policy for idle players yet.
 - Database calls are synchronous inside the player lock. This is fine for the prototype but limits throughput per player.
-- A provably fair commit-reveal scheme is a possible later extension.
+- Seeds are stored in plaintext in SQLite; unrevealed server seeds should be encrypted at rest in production.

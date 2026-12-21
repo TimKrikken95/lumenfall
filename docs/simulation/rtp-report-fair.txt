@@ -1,0 +1,133 @@
+Lumenfall RTP report
+Target RTP: 97.00%  |  Checkpoints: 10  |  Win cap: 1000.00x
+
+Exact analysis of every permitted deterministic strategy
+  Strategies evaluated : 88,572
+  Minimum RTP          : 97.000000 %
+  Maximum RTP          : 97.000000 %
+  Highest multiplier   : 1000.00x
+
+Monte Carlo: 1,000,000 rounds per strategy, provably fair (HMAC-SHA256), seed 20261219
+
+## Safe until 1.01x
+  Bets / payouts : 1,000,000.00 / 969,549.90
+  Observed RTP   : 96.9550 %  (house edge 3.0450 %)
+  95% CI         : [96.8853 %, 97.0247 %]  SE 0.0356 %  z -1.27
+  Win rate       : 88.14 %  |  max multiplier 1.10x
+  Convergence    : 97.03 %  96.99 %  97.02 %  96.99 %  97.00 %  96.96 %  96.99 %  96.98 %  96.97 %  96.95 %
+    Lost at checkpoint 01                                 118,591  11.859 %
+    Won after checkpoint 01 (PlayerCashOut)               881,409  88.141 %
+
+## Safe until 1.50x
+  Bets / payouts : 1,000,000.00 / 969,588.80
+  Observed RTP   : 96.9589 %  (house edge 3.0411 %)
+  95% CI         : [96.8056 %, 97.1121 %]  SE 0.0782 %  z -0.53
+  Win rate       : 60.60 %  |  max multiplier 1.60x
+  Convergence    : 96.78 %  96.88 %  96.96 %  96.98 %  97.01 %  96.99 %  96.97 %  96.98 %  96.99 %  96.96 %
+    Lost at checkpoint 01                                 118,591  11.859 %
+    Lost at checkpoint 02                                  79,710   7.971 %
+    Lost at checkpoint 03                                  72,741   7.274 %
+    Lost at checkpoint 04                                  64,774   6.477 %
+    Lost at checkpoint 05                                  58,191   5.819 %
+    Won after checkpoint 05 (PlayerCashOut)               605,993  60.599 %
+
+## Balanced until 2.00x
+  Bets / payouts : 1,000,000.00 / 968,617.30
+  Observed RTP   : 96.8617 %  (house edge 3.1383 %)
+  95% CI         : [96.6269 %, 97.0965 %]  SE 0.1198 %  z -1.15
+  Win rate       : 39.54 %  |  max multiplier 2.45x
+  Convergence    : 96.62 %  96.75 %  96.49 %  96.62 %  96.67 %  96.74 %  96.81 %  96.88 %  96.86 %  96.86 %
+    Lost at checkpoint 01                                 281,030  28.103 %
+    Lost at checkpoint 02                                 186,017  18.602 %
+    Lost at checkpoint 03                                 137,599  13.760 %
+    Won after checkpoint 03 (PlayerCashOut)               395,354  39.535 %
+
+## Risky until 5.00x
+  Bets / payouts : 1,000,000.00 / 972,312.00
+  Observed RTP   : 97.2312 %  (house edge 2.7688 %)
+  95% CI         : [96.7189 %, 97.7435 %]  SE 0.2614 %  z +0.88
+  Win rate       : 12.15 %  |  max multiplier 8.00x
+  Convergence    : 97.33 %  96.59 %  96.83 %  97.13 %  97.37 %  97.37 %  97.18 %  97.26 %  97.02 %  97.23 %
+    Lost at checkpoint 01                                 514,301  51.430 %
+    Lost at checkpoint 02                                 242,674  24.267 %
+    Lost at checkpoint 03                                 121,486  12.149 %
+    Won after checkpoint 03 (PlayerCashOut)               121,539  12.154 %
+
+## Risky until 50.00x
+  Bets / payouts : 1,000,000.00 / 979,008.00
+  Observed RTP   : 97.9008 %  (house edge 2.0992 %)
+  95% CI         : [96.3613 %, 99.4403 %]  SE 0.7855 %  z +1.15
+  Win rate       : 1.53 %  |  max multiplier 64.00x
+  Convergence    : 99.58 %  99.20 %  100.27 %  99.49 %  98.69 %  99.10 %  98.79 %  98.49 %  97.68 %  97.90 %
+    Lost at checkpoint 01                                 514,301  51.430 %
+    Lost at checkpoint 02                                 242,674  24.267 %
+    Lost at checkpoint 03                                 121,486  12.149 %
+    Lost at checkpoint 04                                  60,504   6.050 %
+    Lost at checkpoint 05                                  30,526   3.053 %
+    Lost at checkpoint 06                                  15,212   1.521 %
+    Won after checkpoint 06 (PlayerCashOut)                15,297   1.530 %
+
+## Safe to the end
+  Bets / payouts : 1,000,000.00 / 968,634.88
+  Observed RTP   : 96.8635 %  (house edge 3.1365 %)
+  95% CI         : [96.6201 %, 97.1068 %]  SE 0.1242 %  z -1.10
+  Win rate       : 37.84 %  |  max multiplier 2.56x
+  Convergence    : 96.53 %  96.72 %  96.90 %  96.89 %  96.88 %  96.92 %  96.96 %  96.93 %  96.93 %  96.86 %
+    Lost at checkpoint 01                                 118,591  11.859 %
+    Lost at checkpoint 02                                  79,710   7.971 %
+    Lost at checkpoint 03                                  72,741   7.274 %
+    Lost at checkpoint 04                                  64,774   6.477 %
+    Lost at checkpoint 05                                  58,191   5.819 %
+    Lost at checkpoint 06                                  55,271   5.527 %
+    Lost at checkpoint 07                                  48,549   4.855 %
+    Lost at checkpoint 08                                  44,823   4.482 %
+    Lost at checkpoint 09                                  41,117   4.112 %
+    Lost at checkpoint 10                                  37,860   3.786 %
+    Won after checkpoint 10 (FinalCheckpoint)             378,373  37.837 %
+
+## Risky to the end
+  Bets / payouts : 1,000,000.00 / 968,000.00
+  Observed RTP   : 96.8000 %  (house edge 3.2000 %)
+  95% CI         : [90.7049 %, 102.8951 %]  SE 3.1098 %  z -0.06
+  Win rate       : 0.10 %  |  max multiplier 1000.00x
+  Convergence    : 100.00 %  94.00 %  101.67 %  102.75 %  99.60 %  99.33 %  96.86 %  97.25 %  96.44 %  96.80 %
+    Lost at checkpoint 01                                 514,301  51.430 %
+    Lost at checkpoint 02                                 242,674  24.267 %
+    Lost at checkpoint 03                                 121,486  12.149 %
+    Lost at checkpoint 04                                  60,504   6.050 %
+    Lost at checkpoint 05                                  30,526   3.053 %
+    Lost at checkpoint 06                                  15,212   1.521 %
+    Lost at checkpoint 07                                   7,741   0.774 %
+    Lost at checkpoint 08                                   3,779   0.378 %
+    Lost at checkpoint 09                                   1,896   0.190 %
+    Lost at checkpoint 10                                     913   0.091 %
+    Won after checkpoint 10 (MaxMultiplier)                   968   0.097 %
+
+## Random paths, 25 % cash-out chance
+  Bets / payouts : 1,000,000.00 / 970,096.54
+  Observed RTP   : 97.0097 %  (house edge 2.9903 %)
+  95% CI         : [96.4479 %, 97.5714 %]  SE 0.2866 %  z +0.03
+  Win rate       : 37.68 %  |  max multiplier 380.16x
+  Convergence    : 98.79 %  97.77 %  97.73 %  97.60 %  97.57 %  97.38 %  97.16 %  97.18 %  97.02 %  97.01 %
+    Lost at checkpoint 01                                 305,188  30.519 %
+    Lost at checkpoint 02                                 147,491  14.749 %
+    Lost at checkpoint 03                                  79,113   7.911 %
+    Lost at checkpoint 04                                  42,746   4.275 %
+    Lost at checkpoint 05                                  23,044   2.304 %
+    Lost at checkpoint 06                                  12,487   1.249 %
+    Lost at checkpoint 07                                   6,552   0.655 %
+    Lost at checkpoint 08                                   3,642   0.364 %
+    Lost at checkpoint 09                                   1,918   0.192 %
+    Lost at checkpoint 10                                   1,030   0.103 %
+    Won after checkpoint 01 (PlayerCashOut)               173,679  17.368 %
+    Won after checkpoint 02 (PlayerCashOut)                93,208   9.321 %
+    Won after checkpoint 03 (PlayerCashOut)                50,119   5.012 %
+    Won after checkpoint 04 (PlayerCashOut)                27,034   2.703 %
+    Won after checkpoint 05 (PlayerCashOut)                14,615   1.461 %
+    Won after checkpoint 06 (PlayerCashOut)                 7,929   0.793 %
+    Won after checkpoint 07 (PlayerCashOut)                 4,112   0.411 %
+    Won after checkpoint 08 (PlayerCashOut)                 2,201   0.220 %
+    Won after checkpoint 09 (PlayerCashOut)                 1,225   0.122 %
+    Won after checkpoint 10 (FinalCheckpoint)               2,667   0.267 %
+
+Completed in 4.0s

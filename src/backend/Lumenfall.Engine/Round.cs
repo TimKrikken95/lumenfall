@@ -156,7 +156,7 @@ public sealed class Round
         var path = _rules.GetPath(pathId);
         var next = ProgressionMath.NextMultiplier(_rules, MultiplierHundredths, path);
         var probability = ProgressionMath.SuccessProbability(_rules, Checkpoint, MultiplierHundredths, next);
-        return Resolve(pathId, outcomes.Succeeds(probability));
+        return Resolve(pathId, outcomes.Succeeds(Checkpoint, probability));
     }
 
     /// <summary>

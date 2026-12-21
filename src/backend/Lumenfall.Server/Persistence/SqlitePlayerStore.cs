@@ -48,11 +48,15 @@ public sealed class SqlitePlayerStore(
                 Id = player.PlayerId,
                 BalanceCents = player.BalanceCents,
                 CreatedAt = time.GetUtcNow(),
+                ClientSeed = player.ClientSeed,
+                NextServerSeed = player.NextServerSeed,
             });
         }
         else
         {
             entity.BalanceCents = player.BalanceCents;
+            entity.ClientSeed = player.ClientSeed;
+            entity.NextServerSeed = player.NextServerSeed;
         }
 
         if (round is not null)
@@ -110,12 +114,19 @@ public sealed class SqlitePlayerStore(
             return player;
         }
 
+        if (entity.ClientSeed is not null && entity.NextServerSeed is not null)
+        {
+            player.ClientSeed = entity.ClientSeed;
+            player.NextServerSeed = entity.NextServerSeed;
+        }
+
         var active = db.Rounds.AsNoTracking()
             .Include(r => r.Steps)
             .SingleOrDefault(r => r.PlayerId == playerId && r.Status == RoundStatus.Active);
         if (active is not null)
         {
-            player.ActiveRound = ToRecord(active);
+            // A round stored before provably fair existed gets seeds now, so it can continue.
+            player.ActiveRound = ToRecord(active, legacySeeds: new RoundSeeds(ProvablyFair.NewServerSeed(), player.ClientSeed));
         }
 
         var ended = db.Rounds.AsNoTracking()
@@ -172,7 +183,7 @@ public sealed class SqlitePlayerStore(
         }
     }
 
-    private RoundRecord ToRecord(RoundEntity entity)
+    private RoundRecord ToRecord(RoundEntity entity, RoundSeeds? legacySeeds = null)
     {
         var round = Round.Restore(
             entity.Id,
@@ -187,7 +198,8 @@ public sealed class SqlitePlayerStore(
             throw new InvalidOperationException($"Persisted round {entity.Id} has a multiplier or payout that does not match its replay.");
         }
 
-        return new RoundRecord(round, entity.Number, entity.StartedAt)
+        var seeds = entity is { ServerSeed: { } serverSeed, ClientSeed: { } clientSeed } ? new RoundSeeds(serverSeed, clientSeed) : legacySeeds;
+        return new RoundRecord(round, entity.Number, entity.StartedAt, seeds)
         {
             LastActionAt = entity.LastActionAt,
             EndedAt = entity.EndedAt,
@@ -209,6 +221,12 @@ public sealed class SqlitePlayerStore(
                 StartedAt = record.StartedAt,
             };
             db.Rounds.Add(entity);
+        }
+
+        if (entity.ServerSeed is null && record.Seeds is { } seeds)
+        {
+            entity.ServerSeed = seeds.ServerSeed;
+            entity.ClientSeed = seeds.ClientSeed;
         }
 
         entity.Status = round.Status;

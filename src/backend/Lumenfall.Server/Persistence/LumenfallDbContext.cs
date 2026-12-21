@@ -12,6 +12,11 @@ public sealed class PlayerEntity
     public long BalanceCents { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; }
+
+    public string? ClientSeed { get; set; }
+
+    /// <summary>Secret until the round that uses it has ended; never exposed through the API.</summary>
+    public string? NextServerSeed { get; set; }
 }
 
 public sealed class RoundEntity
@@ -39,6 +44,11 @@ public sealed class RoundEntity
     public DateTimeOffset LastActionAt { get; set; }
 
     public DateTimeOffset? EndedAt { get; set; }
+
+    /// <summary>Null for rounds stored before provably fair outcomes were introduced.</summary>
+    public string? ServerSeed { get; set; }
+
+    public string? ClientSeed { get; set; }
 
     public List<RoundStepEntity> Steps { get; set; } = [];
 }
@@ -109,12 +119,16 @@ public sealed class LumenfallDbContext(DbContextOptions<LumenfallDbContext> opti
         {
             player.ToTable("Players");
             player.HasKey(p => p.Id);
+            player.Property(p => p.ClientSeed).HasMaxLength(64);
+            player.Property(p => p.NextServerSeed).HasMaxLength(64);
         });
 
         model.Entity<RoundEntity>(round =>
         {
             round.ToTable("Rounds");
             round.HasKey(r => r.Id);
+            round.Property(r => r.ServerSeed).HasMaxLength(64);
+            round.Property(r => r.ClientSeed).HasMaxLength(64);
             round.HasIndex(r => r.Number).IsUnique();
             round.HasIndex(r => new { r.PlayerId, r.Number });
             round.HasIndex(r => new { r.Status, r.LastActionAt });

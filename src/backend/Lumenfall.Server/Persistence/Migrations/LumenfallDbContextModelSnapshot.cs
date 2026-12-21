@@ -26,8 +26,16 @@ namespace Lumenfall.Server.Persistence.Migrations
                     b.Property<long>("BalanceCents")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ClientSeed")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
                     b.Property<long>("CreatedAt")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("NextServerSeed")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -90,6 +98,10 @@ namespace Lumenfall.Server.Persistence.Migrations
                     b.Property<int>("Checkpoint")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ClientSeed")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("EndReason")
                         .HasColumnType("TEXT");
 
@@ -109,6 +121,10 @@ namespace Lumenfall.Server.Persistence.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<Guid>("PlayerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ServerSeed")
+                        .HasMaxLength(64)
                         .HasColumnType("TEXT");
 
                     b.Property<long>("StartedAt")

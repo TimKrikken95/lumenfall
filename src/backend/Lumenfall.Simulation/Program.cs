@@ -9,7 +9,7 @@ CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
 var rounds = 1_000_000L;
 var seed = 20261219;
-var useCrypto = false;
+var mode = OutcomeMode.Seeded;
 string? jsonPath = null;
 
 for (var i = 0; i < args.Length; i++)
@@ -23,13 +23,16 @@ for (var i = 0; i < args.Length; i++)
             seed = int.Parse(args[++i], CultureInfo.InvariantCulture);
             break;
         case "--crypto":
-            useCrypto = true;
+            mode = OutcomeMode.Crypto;
+            break;
+        case "--fair":
+            mode = OutcomeMode.ProvablyFair;
             break;
         case "--json":
             jsonPath = args[++i];
             break;
         default:
-            Console.Error.WriteLine($"Unknown argument '{args[i]}'. Usage: [--rounds N] [--seed N] [--crypto] [--json path]");
+            Console.Error.WriteLine($"Unknown argument '{args[i]}'. Usage: [--rounds N] [--seed N] [--crypto | --fair] [--json path]");
             return 1;
     }
 }
@@ -48,13 +51,13 @@ Console.WriteLine($"  Maximum RTP          : {space.MaximumRtp.ToDecimal():P6}")
 Console.WriteLine($"  Highest multiplier   : {space.MaximumMultiplierHundredths / 100m:0.00}x");
 Console.WriteLine();
 
-Console.WriteLine($"Monte Carlo: {rounds:N0} rounds per strategy, {(useCrypto ? "crypto RNG" : $"seed {seed}")}");
+Console.WriteLine($"Monte Carlo: {rounds:N0} rounds per strategy, {mode switch { OutcomeMode.Crypto => "crypto RNG", OutcomeMode.ProvablyFair => $"provably fair (HMAC-SHA256), seed {seed}", _ => $"seed {seed}" }}");
 var reports = new List<SimulationReport>();
 var stopwatch = Stopwatch.StartNew();
 
 foreach (var strategy in StandardStrategies.All)
 {
-    var report = SimulationRunner.Run(rules, strategy, new SimulationOptions(rounds, seed, useCrypto));
+    var report = SimulationRunner.Run(rules, strategy, new SimulationOptions(rounds, seed, mode));
     reports.Add(report);
 
     Console.WriteLine();

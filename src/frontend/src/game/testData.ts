@@ -7,6 +7,11 @@ export const limits: GameLimits = {
   maxCheckpoints: 10,
   maxMultiplierHundredths: 100_000,
   targetRtpBps: 9_700,
+  paths: [
+    { path: 'safe', multiplierFactorBps: 11_000 },
+    { path: 'balanced', multiplierFactorBps: 13_500 },
+    { path: 'risky', multiplierFactorBps: 20_000 },
+  ],
 }
 
 export function round(overrides: Partial<RoundView> = {}): RoundView {
@@ -28,12 +33,13 @@ export function round(overrides: Partial<RoundView> = {}): RoundView {
       { path: 'risky', risk: 'high', multiplierOnSuccessHundredths: 200, successProbability: 0.485 },
     ],
     steps: [],
+    seeds: { serverSeedHash: 'hash-1', clientSeed: 'client-1', serverSeed: null },
     ...overrides,
   }
 }
 
 export function snapshot(overrides: Partial<GameSnapshot> = {}): GameSnapshot {
-  return { balanceCents: 100_000, round: null, history: [], limits, ...overrides }
+  return { balanceCents: 100_000, round: null, history: [], fairness: { clientSeed: 'client-1', nextServerSeedHash: 'hash-2' }, limits, ...overrides }
 }
 
 export function accepted(snap: GameSnapshot, passage: PassageResult | null = null): ActionResponse {

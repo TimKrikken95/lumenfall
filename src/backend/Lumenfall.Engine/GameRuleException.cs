@@ -10,6 +10,7 @@ public enum GameErrorCode
     CheckpointMismatch,
     CashOutNotAvailable,
     UnknownPath,
+    InvalidClientSeed,
 }
 
 public sealed class GameRuleException(GameErrorCode code, string message) : Exception(message)

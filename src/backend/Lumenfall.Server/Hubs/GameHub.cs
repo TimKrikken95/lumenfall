@@ -36,6 +36,9 @@ public sealed class GameHub(GameService game) : Hub
     public Task<ActionResponseDto> CashOut(CashOutRequest request) =>
         Publish(game.CashOut(RequirePlayerId(), request));
 
+    public Task<ActionResponseDto> SetClientSeed(SetClientSeedRequest request) =>
+        Publish(game.SetClientSeed(RequirePlayerId(), request));
+
     private async Task<ActionResponseDto> Publish(ActionResponseDto response)
     {
         if (response.Accepted)

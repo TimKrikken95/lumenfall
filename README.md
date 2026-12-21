@@ -18,6 +18,7 @@ The player guides a living light orb, *the Lumen*, across light bridges between 
 | SQLite/EF Core persistence (survives restarts), abandoned-round policy (auto cash-out / void) | ✅ |
 | Visual polish: particles, region title cards and parallax, impact/landing/cash-out effects, multiplier count-up, win tiers | ✅ |
 | Sound design | ✅ |
+| Provably fair outcomes (commit/reveal, client seed, in-browser verification) | ✅ |
 
 ## Structure
 
@@ -31,7 +32,7 @@ lumenfall/
 ├─ tests/
 │  ├─ Lumenfall.Engine.Tests/ Engine, exact-RTP, and simulation tests (xUnit)
 │  └─ Lumenfall.Server.Tests/ GameService, SQLite persistence and SignalR integration tests (xUnit)
-└─ docs/                      architecture.md, mathematics.md, simulation/
+└─ docs/                      architecture.md, mathematics.md, fairness.md, simulation/
 ```
 
 ## Commands
@@ -42,7 +43,7 @@ Requires the .NET 10 SDK. `nuget.config` pins the public nuget.org feed.
 dotnet build Lumenfall.slnx
 dotnet test Lumenfall.slnx
 dotnet run --project src/backend/Lumenfall.Server          # hub at /hubs/game, health at /health, data in ./lumenfall.db
-dotnet run -c Release --project src/backend/Lumenfall.Simulation -- --rounds 1000000 [--seed 42] [--crypto] [--json report.json]
+dotnet run -c Release --project src/backend/Lumenfall.Simulation -- --rounds 1000000 [--seed 42] [--crypto | --fair] [--json report.json]
 ```
 
 ### Persistence
@@ -74,3 +75,4 @@ Controls: **1/2/3** choose Safe/Balanced/Risky, **Space/Enter** plays or cashes 
 
 - [docs/architecture.md](docs/architecture.md): layers, state machine, SignalR contract, and security model.
 - [docs/mathematics.md](docs/mathematics.md): the RTP model, its proof, and the simulation results.
+- [docs/fairness.md](docs/fairness.md): the provably fair algorithm, reference vectors, and how to verify a round.

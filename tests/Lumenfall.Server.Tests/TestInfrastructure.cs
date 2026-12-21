@@ -36,7 +36,7 @@ public sealed class TempDatabase : IDisposable
             new DbContextOptionsBuilder<LumenfallDbContext>().UseSqlite(ConnectionString).Options);
 
     /// <summary>Builds a fresh store and service on the same file, as a server restart would.</summary>
-    public GameService StartServer(GameServiceOptions options, IOutcomeSource outcomes, TimeProvider time) =>
+    public GameService StartServer(GameServiceOptions options, IRoundOutcomeProvider outcomes, TimeProvider time) =>
         new(
             GameRules.Default,
             outcomes,

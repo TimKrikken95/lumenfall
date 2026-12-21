@@ -49,6 +49,15 @@ public class RtpTests
         Assert.Equal(report.Rounds, report.OutcomeDistribution.Values.Sum());
     }
 
+    [Theory]
+    [MemberData(nameof(Strategies))]
+    public void Provably_fair_draws_agree_with_the_theoretical_rtp(IPlayerStrategy strategy)
+    {
+        var report = SimulationRunner.Run(GameRules.Default, strategy, new SimulationOptions(200_000, Seed: 42, OutcomeMode.ProvablyFair));
+
+        Assert.InRange(Math.Abs(report.ZScore), 0, 4.5);
+    }
+
     [Fact]
     public void Seeded_simulation_is_reproducible()
     {

@@ -4,6 +4,7 @@ import type {
   CashOutRequest,
   ChoosePathRequest,
   GameSnapshot,
+  SetClientSeedRequest,
   StartRoundRequest,
 } from './contracts'
 
@@ -21,6 +22,7 @@ export interface GameClient {
   startRound(request: StartRoundRequest): Promise<ActionResponse>
   choosePath(request: ChoosePathRequest): Promise<ActionResponse>
   cashOut(request: CashOutRequest): Promise<ActionResponse>
+  setClientSeed(request: SetClientSeedRequest): Promise<ActionResponse>
 }
 
 const PLAYER_ID_KEY = 'lumenfall.playerId'
@@ -81,5 +83,9 @@ export class SignalRGameClient implements GameClient {
 
   cashOut(request: CashOutRequest): Promise<ActionResponse> {
     return this.connection.invoke<ActionResponse>('CashOut', request)
+  }
+
+  setClientSeed(request: SetClientSeedRequest): Promise<ActionResponse> {
+    return this.connection.invoke<ActionResponse>('SetClientSeed', request)
   }
 }

@@ -1,4 +1,4 @@
-import type { ActionResponse, GameErrorCode, GameLimits, GameSnapshot, PathId, PathOption, RoundEndReason, RoundHistoryEntry, RoundStatus, RoundView } from '../api/contracts'
+import type { ActionResponse, Fairness, GameErrorCode, GameLimits, GameSnapshot, PathId, PathOption, RoundEndReason, RoundHistoryEntry, RoundStatus, RoundView } from '../api/contracts'
 import type { ConnectionStatus } from '../api/gameClient'
 import { regionFor, type Region } from './regions'
 
@@ -52,6 +52,7 @@ const ERROR_MESSAGES: Record<GameErrorCode, string> = {
   checkpointMismatch: 'The game moved on. Your view has been refreshed.',
   cashOutNotAvailable: 'Cash out unlocks after the first bridge.',
   unknownPath: 'Unknown path.',
+  invalidClientSeed: 'Client seed: use 1–64 letters, digits, - or _.',
 }
 
 export function gameReducer(state: GameState, event: GameEvent): GameState {
@@ -154,6 +155,7 @@ export interface GameView {
   crossing: Crossing | null
   result: RoundResult | null
   history: RoundHistoryEntry[]
+  fairness: Fairness | null
   canStart: boolean
   canChoose: boolean
   canCashOut: boolean
@@ -198,6 +200,7 @@ export function selectView(state: GameState): GameView {
           }
         : null,
     history: snapshot?.history ?? [],
+    fairness: snapshot?.fairness ?? null,
     canStart: idle && !isActive && snapshot !== null && state.betCents <= balanceCents,
     canChoose: idle && isActive,
     canCashOut: idle && isActive && round.canCashOut,
