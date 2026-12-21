@@ -19,6 +19,7 @@ The player guides a living light orb, *the Lumen*, across light bridges between 
 | Visual polish: particles, region title cards and parallax, impact/landing/cash-out effects, multiplier count-up, win tiers | ✅ |
 | Sound design | ✅ |
 | Provably fair outcomes (commit/reveal, client seed, in-browser verification) | ✅ |
+| CI (GitHub Actions) and deployment to Azure App Service (free F1) | ✅ |
 
 ## Structure
 
@@ -32,7 +33,7 @@ lumenfall/
 ├─ tests/
 │  ├─ Lumenfall.Engine.Tests/ Engine, exact-RTP, and simulation tests (xUnit)
 │  └─ Lumenfall.Server.Tests/ GameService, SQLite persistence and SignalR integration tests (xUnit)
-└─ docs/                      architecture.md, mathematics.md, fairness.md, simulation/
+└─ docs/                      architecture.md, mathematics.md, fairness.md, deployment.md, simulation/
 ```
 
 ## Commands
@@ -76,3 +77,4 @@ Controls: **1/2/3** choose Safe/Balanced/Risky, **Space/Enter** plays or cashes 
 - [docs/architecture.md](docs/architecture.md): layers, state machine, SignalR contract, and security model.
 - [docs/mathematics.md](docs/mathematics.md): the RTP model, its proof, and the simulation results.
 - [docs/fairness.md](docs/fairness.md): the provably fair algorithm, reference vectors, and how to verify a round.
+- [docs/deployment.md](docs/deployment.md): CI, and hosting the game for free on Azure App Service.
