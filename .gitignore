@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+.vs/
+TestResults/
+playwright-report/
+test-results/

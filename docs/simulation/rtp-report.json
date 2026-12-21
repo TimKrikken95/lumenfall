@@ -1,0 +1,547 @@
+{
+  "TargetRtpBps": 9700,
+  "StrategySpace": {
+    "StrategiesEvaluated": 88572,
+    "MinimumRtp": 0.97,
+    "MaximumRtp": 0.97
+  },
+  "Reports": [
+    {
+      "Strategy": "Safe until 1.01x",
+      "Rounds": 1000000,
+      "TotalBetCents": 100000000,
+      "TotalPayoutCents": 97031550,
+      "TheoreticalRtp": 0.97,
+      "ObservedRtp": 0.9703155,
+      "HouseEdge": 0.029684500000000003,
+      "StandardError": 0.00035473230230206686,
+      "ConfidenceLow95": 0.969620224687488,
+      "ConfidenceHigh95": 0.971010775312512,
+      "ZScore": 0.8894030736771328,
+      "WinRate": 0.882105,
+      "MaxMultiplierHundredths": 110,
+      "OutcomeDistribution": {
+        "Lost at checkpoint 01": 117895,
+        "Won after checkpoint 01 (PlayerCashOut)": 882105
+      },
+      "Convergence": [
+        {
+          "Rounds": 100000,
+          "ObservedRtp": 0.970178
+        },
+        {
+          "Rounds": 200000,
+          "ObservedRtp": 0.971135
+        },
+        {
+          "Rounds": 300000,
+          "ObservedRtp": 0.9706473333333333
+        },
+        {
+          "Rounds": 400000,
+          "ObservedRtp": 0.97045025
+        },
+        {
+          "Rounds": 500000,
+          "ObservedRtp": 0.9704508
+        },
+        {
+          "Rounds": 600000,
+          "ObservedRtp": 0.970376
+        },
+        {
+          "Rounds": 700000,
+          "ObservedRtp": 0.9703005714285714
+        },
+        {
+          "Rounds": 800000,
+          "ObservedRtp": 0.9701175
+        },
+        {
+          "Rounds": 900000,
+          "ObservedRtp": 0.9701633333333334
+        },
+        {
+          "Rounds": 1000000,
+          "ObservedRtp": 0.9703155
+        }
+      ]
+    },
+    {
+      "Strategy": "Safe until 1.50x",
+      "Rounds": 1000000,
+      "TotalBetCents": 100000000,
+      "TotalPayoutCents": 96912320,
+      "TheoreticalRtp": 0.97,
+      "ObservedRtp": 0.9691232,
+      "HouseEdge": 0.030876800000000038,
+      "StandardError": 0.0007819194041707087,
+      "ConfidenceLow95": 0.9675906379678254,
+      "ConfidenceHigh95": 0.9706557620321745,
+      "ZScore": -1.1213431912844407,
+      "WinRate": 0.605702,
+      "MaxMultiplierHundredths": 160,
+      "OutcomeDistribution": {
+        "Lost at checkpoint 01": 117889,
+        "Lost at checkpoint 02": 80683,
+        "Lost at checkpoint 03": 72606,
+        "Lost at checkpoint 04": 64965,
+        "Lost at checkpoint 05": 58155,
+        "Won after checkpoint 05 (PlayerCashOut)": 605702
+      },
+      "Convergence": [
+        {
+          "Rounds": 100000,
+          "ObservedRtp": 0.966528
+        },
+        {
+          "Rounds": 200000,
+          "ObservedRtp": 0.968336
+        },
+        {
+          "Rounds": 300000,
+          "ObservedRtp": 0.9690613333333333
+        },
+        {
+          "Rounds": 400000,
+          "ObservedRtp": 0.968512
+        },
+        {
+          "Rounds": 500000,
+          "ObservedRtp": 0.9691648
+        },
+        {
+          "Rounds": 600000,
+          "ObservedRtp": 0.969072
+        },
+        {
+          "Rounds": 700000,
+          "ObservedRtp": 0.969632
+        },
+        {
+          "Rounds": 800000,
+          "ObservedRtp": 0.96964
+        },
+        {
+          "Rounds": 900000,
+          "ObservedRtp": 0.96896
+        },
+        {
+          "Rounds": 1000000,
+          "ObservedRtp": 0.9691232
+        }
+      ]
+    },
+    {
+      "Strategy": "Balanced until 2.00x",
+      "Rounds": 1000000,
+      "TotalBetCents": 100000000,
+      "TotalPayoutCents": 96930820,
+      "TheoreticalRtp": 0.97,
+      "ObservedRtp": 0.9693082,
+      "HouseEdge": 0.030691800000000047,
+      "StandardError": 0.0011980184216704105,
+      "ConfidenceLow95": 0.966960083893526,
+      "ConfidenceHigh95": 0.971656316106474,
+      "ZScore": -0.5774535578805505,
+      "WinRate": 0.395636,
+      "MaxMultiplierHundredths": 245,
+      "OutcomeDistribution": {
+        "Lost at checkpoint 01": 281683,
+        "Lost at checkpoint 02": 185916,
+        "Lost at checkpoint 03": 136765,
+        "Won after checkpoint 03 (PlayerCashOut)": 395636
+      },
+      "Convergence": [
+        {
+          "Rounds": 100000,
+          "ObservedRtp": 0.971474
+        },
+        {
+          "Rounds": 200000,
+          "ObservedRtp": 0.97138825
+        },
+        {
+          "Rounds": 300000,
+          "ObservedRtp": 0.9697835
+        },
+        {
+          "Rounds": 400000,
+          "ObservedRtp": 0.9692935
+        },
+        {
+          "Rounds": 500000,
+          "ObservedRtp": 0.9691612
+        },
+        {
+          "Rounds": 600000,
+          "ObservedRtp": 0.9707185833333334
+        },
+        {
+          "Rounds": 700000,
+          "ObservedRtp": 0.97034
+        },
+        {
+          "Rounds": 800000,
+          "ObservedRtp": 0.97038375
+        },
+        {
+          "Rounds": 900000,
+          "ObservedRtp": 0.9697916666666667
+        },
+        {
+          "Rounds": 1000000,
+          "ObservedRtp": 0.9693082
+        }
+      ]
+    },
+    {
+      "Strategy": "Risky until 5.00x",
+      "Rounds": 1000000,
+      "TotalBetCents": 100000000,
+      "TotalPayoutCents": 96856000,
+      "TheoreticalRtp": 0.97,
+      "ObservedRtp": 0.96856,
+      "HouseEdge": 0.031440000000000023,
+      "StandardError": 0.0026096701586174327,
+      "ConfidenceLow95": 0.9634450464891098,
+      "ConfidenceHigh95": 0.9736749535108902,
+      "ZScore": -0.5517938714381012,
+      "WinRate": 0.12107,
+      "MaxMultiplierHundredths": 800,
+      "OutcomeDistribution": {
+        "Lost at checkpoint 01": 515288,
+        "Lost at checkpoint 02": 242828,
+        "Lost at checkpoint 03": 120814,
+        "Won after checkpoint 03 (PlayerCashOut)": 121070
+      },
+      "Convergence": [
+        {
+          "Rounds": 100000,
+          "ObservedRtp": 0.95856
+        },
+        {
+          "Rounds": 200000,
+          "ObservedRtp": 0.96592
+        },
+        {
+          "Rounds": 300000,
+          "ObservedRtp": 0.9660266666666667
+        },
+        {
+          "Rounds": 400000,
+          "ObservedRtp": 0.96698
+        },
+        {
+          "Rounds": 500000,
+          "ObservedRtp": 0.966656
+        },
+        {
+          "Rounds": 600000,
+          "ObservedRtp": 0.9666933333333333
+        },
+        {
+          "Rounds": 700000,
+          "ObservedRtp": 0.9681371428571428
+        },
+        {
+          "Rounds": 800000,
+          "ObservedRtp": 0.96746
+        },
+        {
+          "Rounds": 900000,
+          "ObservedRtp": 0.9678222222222223
+        },
+        {
+          "Rounds": 1000000,
+          "ObservedRtp": 0.96856
+        }
+      ]
+    },
+    {
+      "Strategy": "Risky until 50.00x",
+      "Rounds": 1000000,
+      "TotalBetCents": 100000000,
+      "TotalPayoutCents": 96883200,
+      "TheoreticalRtp": 0.97,
+      "ObservedRtp": 0.968832,
+      "HouseEdge": 0.031167999999999974,
+      "StandardError": 0.007814516851504617,
+      "ConfidenceLow95": 0.953515546971051,
+      "ConfidenceHigh95": 0.984148453028949,
+      "ZScore": -0.14946541445810033,
+      "WinRate": 0.015138,
+      "MaxMultiplierHundredths": 6400,
+      "OutcomeDistribution": {
+        "Lost at checkpoint 01": 515208,
+        "Lost at checkpoint 02": 242714,
+        "Lost at checkpoint 03": 121038,
+        "Lost at checkpoint 04": 60645,
+        "Lost at checkpoint 05": 30207,
+        "Lost at checkpoint 06": 15050,
+        "Won after checkpoint 06 (PlayerCashOut)": 15138
+      },
+      "Convergence": [
+        {
+          "Rounds": 100000,
+          "ObservedRtp": 0.96064
+        },
+        {
+          "Rounds": 200000,
+          "ObservedRtp": 0.97312
+        },
+        {
+          "Rounds": 300000,
+          "ObservedRtp": 0.9732266666666667
+        },
+        {
+          "Rounds": 400000,
+          "ObservedRtp": 0.97024
+        },
+        {
+          "Rounds": 500000,
+          "ObservedRtp": 0.9696
+        },
+        {
+          "Rounds": 600000,
+          "ObservedRtp": 0.9658666666666667
+        },
+        {
+          "Rounds": 700000,
+          "ObservedRtp": 0.96448
+        },
+        {
+          "Rounds": 800000,
+          "ObservedRtp": 0.96192
+        },
+        {
+          "Rounds": 900000,
+          "ObservedRtp": 0.9685333333333334
+        },
+        {
+          "Rounds": 1000000,
+          "ObservedRtp": 0.968832
+        }
+      ]
+    },
+    {
+      "Strategy": "Safe to the end",
+      "Rounds": 1000000,
+      "TotalBetCents": 100000000,
+      "TotalPayoutCents": 96995840,
+      "TheoreticalRtp": 0.97,
+      "ObservedRtp": 0.9699584,
+      "HouseEdge": 0.0300416,
+      "StandardError": 0.0012418839513205447,
+      "ConfidenceLow95": 0.9675243074554117,
+      "ConfidenceHigh95": 0.9723924925445883,
+      "ZScore": -0.03349749383244711,
+      "WinRate": 0.37889,
+      "MaxMultiplierHundredths": 256,
+      "OutcomeDistribution": {
+        "Lost at checkpoint 01": 117996,
+        "Lost at checkpoint 02": 80232,
+        "Lost at checkpoint 03": 72808,
+        "Lost at checkpoint 04": 65112,
+        "Lost at checkpoint 05": 58117,
+        "Lost at checkpoint 06": 54981,
+        "Lost at checkpoint 07": 48453,
+        "Lost at checkpoint 08": 44929,
+        "Lost at checkpoint 09": 40993,
+        "Lost at checkpoint 10": 37489,
+        "Won after checkpoint 10 (FinalCheckpoint)": 378890
+      },
+      "Convergence": [
+        {
+          "Rounds": 100000,
+          "ObservedRtp": 0.9689344
+        },
+        {
+          "Rounds": 200000,
+          "ObservedRtp": 0.9681536
+        },
+        {
+          "Rounds": 300000,
+          "ObservedRtp": 0.9691306666666667
+        },
+        {
+          "Rounds": 400000,
+          "ObservedRtp": 0.9686784
+        },
+        {
+          "Rounds": 500000,
+          "ObservedRtp": 0.96920576
+        },
+        {
+          "Rounds": 600000,
+          "ObservedRtp": 0.9698389333333334
+        },
+        {
+          "Rounds": 700000,
+          "ObservedRtp": 0.9707300571428571
+        },
+        {
+          "Rounds": 800000,
+          "ObservedRtp": 0.9695712
+        },
+        {
+          "Rounds": 900000,
+          "ObservedRtp": 0.9696142222222223
+        },
+        {
+          "Rounds": 1000000,
+          "ObservedRtp": 0.9699584
+        }
+      ]
+    },
+    {
+      "Strategy": "Risky to the end",
+      "Rounds": 1000000,
+      "TotalBetCents": 100000000,
+      "TotalPayoutCents": 99400000,
+      "TheoreticalRtp": 0.97,
+      "ObservedRtp": 0.994,
+      "HouseEdge": 0.006000000000000005,
+      "StandardError": 0.03151210810169572,
+      "ConfidenceLow95": 0.9322362681206764,
+      "ConfidenceHigh95": 1.0557637318793236,
+      "ZScore": 0.7616120102960849,
+      "WinRate": 0.000994,
+      "MaxMultiplierHundredths": 100000,
+      "OutcomeDistribution": {
+        "Lost at checkpoint 01": 515266,
+        "Lost at checkpoint 02": 242667,
+        "Lost at checkpoint 03": 120984,
+        "Lost at checkpoint 04": 60681,
+        "Lost at checkpoint 05": 30231,
+        "Lost at checkpoint 06": 15015,
+        "Lost at checkpoint 07": 7556,
+        "Lost at checkpoint 08": 3814,
+        "Lost at checkpoint 09": 1864,
+        "Lost at checkpoint 10": 928,
+        "Won after checkpoint 10 (MaxMultiplier)": 994
+      },
+      "Convergence": [
+        {
+          "Rounds": 100000,
+          "ObservedRtp": 1.15
+        },
+        {
+          "Rounds": 200000,
+          "ObservedRtp": 1.105
+        },
+        {
+          "Rounds": 300000,
+          "ObservedRtp": 1.0733333333333333
+        },
+        {
+          "Rounds": 400000,
+          "ObservedRtp": 1.015
+        },
+        {
+          "Rounds": 500000,
+          "ObservedRtp": 1.008
+        },
+        {
+          "Rounds": 600000,
+          "ObservedRtp": 0.9916666666666667
+        },
+        {
+          "Rounds": 700000,
+          "ObservedRtp": 1.01
+        },
+        {
+          "Rounds": 800000,
+          "ObservedRtp": 1.0175
+        },
+        {
+          "Rounds": 900000,
+          "ObservedRtp": 0.9966666666666667
+        },
+        {
+          "Rounds": 1000000,
+          "ObservedRtp": 0.994
+        }
+      ]
+    },
+    {
+      "Strategy": "Random paths, 25 % cash-out chance",
+      "Rounds": 1000000,
+      "TotalBetCents": 100000000,
+      "TotalPayoutCents": 97139563,
+      "TheoreticalRtp": 0.97,
+      "ObservedRtp": 0.97139563,
+      "HouseEdge": 0.028604370000000046,
+      "StandardError": 0.0029055267650121472,
+      "ConfidenceLow95": 0.9657007975405761,
+      "ConfidenceHigh95": 0.9770904624594238,
+      "ZScore": 0.4803363083093631,
+      "WinRate": 0.376261,
+      "MaxMultiplierHundredths": 31488,
+      "OutcomeDistribution": {
+        "Lost at checkpoint 01": 305258,
+        "Lost at checkpoint 02": 147525,
+        "Lost at checkpoint 03": 79430,
+        "Lost at checkpoint 04": 42905,
+        "Lost at checkpoint 05": 22838,
+        "Lost at checkpoint 06": 12502,
+        "Lost at checkpoint 07": 6686,
+        "Lost at checkpoint 08": 3666,
+        "Lost at checkpoint 09": 1889,
+        "Lost at checkpoint 10": 1040,
+        "Won after checkpoint 01 (PlayerCashOut)": 173209,
+        "Won after checkpoint 02 (PlayerCashOut)": 93477,
+        "Won after checkpoint 03 (PlayerCashOut)": 49862,
+        "Won after checkpoint 04 (PlayerCashOut)": 27082,
+        "Won after checkpoint 05 (PlayerCashOut)": 14523,
+        "Won after checkpoint 06 (PlayerCashOut)": 7894,
+        "Won after checkpoint 07 (PlayerCashOut)": 4030,
+        "Won after checkpoint 08 (PlayerCashOut)": 2255,
+        "Won after checkpoint 09 (PlayerCashOut)": 1257,
+        "Won after checkpoint 10 (FinalCheckpoint)": 2672
+      },
+      "Convergence": [
+        {
+          "Rounds": 100000,
+          "ObservedRtp": 0.9734001
+        },
+        {
+          "Rounds": 200000,
+          "ObservedRtp": 0.9703903
+        },
+        {
+          "Rounds": 300000,
+          "ObservedRtp": 0.9669738333333333
+        },
+        {
+          "Rounds": 400000,
+          "ObservedRtp": 0.96642995
+        },
+        {
+          "Rounds": 500000,
+          "ObservedRtp": 0.96953604
+        },
+        {
+          "Rounds": 600000,
+          "ObservedRtp": 0.9714990666666666
+        },
+        {
+          "Rounds": 700000,
+          "ObservedRtp": 0.9718427285714286
+        },
+        {
+          "Rounds": 800000,
+          "ObservedRtp": 0.9713023
+        },
+        {
+          "Rounds": 900000,
+          "ObservedRtp": 0.9720530333333334
+        },
+        {
+          "Rounds": 1000000,
+          "ObservedRtp": 0.97139563
+        }
+      ]
+    }
+  ]
+}

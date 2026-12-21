@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/Lumenfall.Engine/Lumenfall.Engine.csproj" />
+    <Project Path="src/backend/Lumenfall.Server/Lumenfall.Server.csproj" />
+    <Project Path="src/backend/Lumenfall.Simulation/Lumenfall.Simulation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Lumenfall.Engine.Tests/Lumenfall.Engine.Tests.csproj" />
+    <Project Path="tests/Lumenfall.Server.Tests/Lumenfall.Server.Tests.csproj" />
+  </Folder>
+</Solution>
