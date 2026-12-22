@@ -57,7 +57,7 @@ export function Hud({ view, onFairness }: { view: GameView; onFairness: () => vo
         <MuteButton />
         {view.round && <span className="round-number">Round #{view.round.roundNumber}</span>}
         <span className={`connection connection--${view.connection}`} title={view.connection}>
-          {view.connection === 'connected' ? 'Live' : view.connection}
+          {view.connection === 'connected' ? (import.meta.env.VITE_DEMO === 'true' ? 'Demo' : 'Live') : view.connection}
         </span>
       </div>
     </header>

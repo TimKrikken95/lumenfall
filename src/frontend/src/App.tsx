@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import type { PathId } from './api/contracts'
 import { getOrCreatePlayerId, SignalRGameClient } from './api/gameClient'
+import { LocalGameClient } from './api/localGameClient'
 import { ControlBar } from './components/ControlBar'
 import { FairnessPanel } from './components/FairnessPanel'
 import { Hud } from './components/Hud'
@@ -12,9 +13,13 @@ import { PATH_ORDER } from './game/sceneLayout'
 import { SoundContext, useGameSounds } from './audio/gameSounds'
 import { SoundEngine } from './audio/soundEngine'
 
+/** Static demo build (GitHub Pages): the game rules run in the browser instead of on the server. */
+const IS_DEMO = import.meta.env.VITE_DEMO === 'true'
+
 function createController(): GameController {
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-  return new GameController(new SignalRGameClient(getOrCreatePlayerId()), reducedMotion ? REDUCED_MOTION_TIMING : DEFAULT_TIMING)
+  const client = IS_DEMO ? new LocalGameClient() : new SignalRGameClient(getOrCreatePlayerId())
+  return new GameController(client, reducedMotion ? REDUCED_MOTION_TIMING : DEFAULT_TIMING)
 }
 
 export default function App() {

@@ -5,6 +5,8 @@ import { defineConfig } from 'vite'
 const backend = process.env.LUMENFALL_BACKEND_URL ?? 'http://localhost:5150'
 
 export default defineConfig({
+  // GitHub Pages serves the demo build from /<repository>/.
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
   server: {
     port: 5173,

@@ -1,0 +1,59 @@
+name: Demo (GitHub Pages)
+
+# Static demo: the frontend with the game rules running in the browser (LocalGameClient).
+# No backend and no persistence; meant for trying the game on other devices.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/frontend/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+
+      - name: Build demo
+        working-directory: src/frontend
+        env:
+          VITE_DEMO: 'true'
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: src/frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -20,6 +20,7 @@ The player guides a living light orb, *the Lumen*, across light bridges between 
 | Sound design | ✅ |
 | Provably fair outcomes (commit/reveal, client seed, in-browser verification) | ✅ |
 | CI (GitHub Actions) and deployment to Azure App Service (free F1) | ✅ |
+| Static demo on GitHub Pages (rules in the browser, no backend) | ✅ |
 
 ## Structure
 
@@ -77,4 +78,4 @@ Controls: **1/2/3** choose Safe/Balanced/Risky, **Space/Enter** plays or cashes 
 - [docs/architecture.md](docs/architecture.md): layers, state machine, SignalR contract, and security model.
 - [docs/mathematics.md](docs/mathematics.md): the RTP model, its proof, and the simulation results.
 - [docs/fairness.md](docs/fairness.md): the provably fair algorithm, reference vectors, and how to verify a round.
-- [docs/deployment.md](docs/deployment.md): CI, and hosting the game for free on Azure App Service.
+- [docs/deployment.md](docs/deployment.md): CI, the static GitHub Pages demo, and hosting the full game for free on Azure App Service.
